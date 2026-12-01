@@ -1,0 +1,12 @@
+project_id = "cannes-duo"
+
+[auth]
+enable_signup = true
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[functions.username-login]
+verify_jwt = false
