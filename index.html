@@ -55,6 +55,7 @@
         <div class="progress-header"><div><span class="overline">OUR CINEMA JOURNEY</span><h2>مسیر سینمایی ما</h2><p>نخل طلای هر سال اول؛ بعد منتخب‌های همان سال، و سپس سال بعد.</p></div><span class="progress-seal" id="journeyPercentAll">۰٪</span></div>
         <div class="progress-track" role="progressbar" aria-label="پیشرفت کل مسیر" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="journeyProgressAllTrack"><span id="journeyBarAll"></span></div>
         <div class="progress-numbers"><span id="journeyCountAll">۰ از ۰ فیلم دیده شده</span><span id="journeyRemainingAll">۰ فیلم باقی مانده</span></div>
+        <p id="partnerProgress" class="friend-next" hidden></p>
         <div class="year-progress"><div class="year-progress-label"><strong id="journeyYearProgressLabel">سال ۱۹۹۰</strong><span id="journeyPercentYear">۰٪</span></div><div class="progress-track year-track" role="progressbar" aria-label="پیشرفت سال جاری" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="journeyProgressYearTrack"><span id="journeyBarYear"></span></div><small id="journeyCountYear">۰ از ۰ فیلم امسال</small></div>
         <div class="upcoming-callout"><div><small>فیلم بعدی شما</small><strong id="journeyNextFilm">در حال آماده‌سازی…</strong><span id="journeyNextDate">موعد تماشا در تقویم</span></div><button id="journeyToCalendar" class="secondary" type="button">تنظیم تاریخ ↗</button></div>
       </section>
@@ -77,7 +78,7 @@
       <div id="viewFriend" class="app-view" hidden>
       <section class="friend-quick" id="quickStatus" aria-label="وضعیت دوستت">
         <div><span class="overline">WATCHED TOGETHER</span><h2>دوستم این فیلم رو دیده؟</h2><p id="friendQuickInfo">هنوز وضعیت دوستت رو وارد نکردی. بدون ساخت اکانت می‌تونین با یک کد، فهرست دیده‌ها رو ردوبدل کنین.</p></div>
-        <div class="friend-quick-buttons"><button class="primary" id="quickSendStatus" type="button">↗ فرستادن وضعیت من</button><button class="secondary" id="quickImportStatus" type="button">↓ دریافت وضعیت دوست</button></div>
+        <div class="friend-quick-buttons"><button class="primary" id="quickAccount" type="button">حساب و اتصال دونفره</button><button class="secondary" id="quickSendStatus" type="button">↗ فرستادن وضعیت من</button><button class="secondary" id="quickImportStatus" type="button">↓ دریافت وضعیت دوست</button></div>
       </section>
 
       </div>
@@ -95,7 +96,7 @@
           <div id="calendarDayDetail" class="calendar-day-detail"></div>
         </div>
         <div class="date-override"><label for="customFilmDate">تاریخ دلخواه برای فیلم فعلی</label><input id="customFilmDate" type="date"><button id="saveFilmDate" class="primary" type="button">ثبت تاریخ</button><button id="resetFilmDate" class="secondary" type="button">بازگشت به برنامه خودکار</button></div>
-        <p class="calendar-note">هر گوشی تیک‌های خودش رو نگه می‌داره؛ وضعیت دوستت با وارد کردن کد جدیدش نمایش داده می‌شه. تاریخ شروع و مهلت تماشا رو روی هر دو گوشی یکسان بذارین.</p>
+        <p class="calendar-note">هر گوشی تیک‌های خودش رو نگه می‌داره؛ وضعیت دوستت از باشگاه یا کد وضعیت میاد. تاریخ شروع و مهلت تماشا رو روی هر دو گوشی یکسان بذارین.</p>
       </section>
 
       </div>
@@ -136,7 +137,46 @@
   <dialog id="settingsDialog" class="modal">
     <form method="dialog" class="dialog-header"><div><span class="overline">YOUR FILM CLUB</span><h2>تنظیمات باشگاه</h2></div><button class="iconbutton" value="cancel" aria-label="بستن" type="submit">✕</button></form>
     <div class="dialog-content">
-      <section class="settings-section"><h3>۱. دیدن تیک‌های دوستت، بدون حساب</h3>
+      <section id="cloudSection" class="settings-section"><h3>حساب و اتصال دونفره</h3>
+        <div id="projectSetup">
+          <p>نشانی پروژه و کلید عمومی رو از سازندهٔ باشگاه بگیر. هر دو گوشی باید به یک پروژه وصل باشن.</p>
+          <form id="projectForm"><div class="field"><label for="projectUrl">نشانی پروژه</label><input id="projectUrl" type="url" required dir="ltr" placeholder="https://….supabase.co"></div>
+            <div class="field"><label for="projectKey">کلید عمومی پروژه</label><input id="projectKey" autocomplete="off" dir="ltr" required placeholder="sb_publishable_…"></div>
+            <button type="submit" class="secondary">ذخیرهٔ اتصال</button></form>
+        </div>
+        <div id="authPanel" hidden><div class="field"><label for="authMode">حساب کاربری</label><select id="authMode">
+          <option value="login">ورود به حساب</option><option value="signup">ساخت حساب</option><option value="confirm">تأیید کد ثبت‌نام</option>
+          <option value="recover">دریافت کد بازیابی</option><option value="reset">تعیین رمز با کد بازیابی</option>
+        </select></div>
+        <form id="authForm">
+          <div class="field"><label for="usernameInput">نام کاربری (۳ تا ۲۴ حرف لاتین، عدد یا زیرخط)</label><input id="usernameInput" autocomplete="username" pattern="[A-Za-z0-9_]{3,24}" maxlength="24" autocapitalize="none" spellcheck="false" dir="ltr"></div>
+          <div class="field"><label for="nameInput">نام نمایشی شما</label><input id="nameInput" maxlength="36" autocomplete="nickname"></div>
+          <div class="field"><label for="emailInput">ایمیل تأیید و بازیابی</label><input id="emailInput" type="email" autocomplete="email" dir="ltr"></div>
+          <div class="field"><label for="passwordInput">رمز عبور</label><input id="passwordInput" type="password" maxlength="128" dir="ltr"></div>
+          <div class="field"><label for="otpInput">کد فرستاده‌شده به ایمیل</label><input id="otpInput" inputmode="numeric" autocomplete="one-time-code" dir="ltr"></div>
+          <button type="submit" class="primary" id="authSubmit">ورود به حساب</button>
+        </form></div>
+        <div id="accountPanel" hidden>
+          <strong id="profileName"></strong> <button type="button" class="textbutton" id="signOutBtn">خروج از حساب</button>
+          <p id="syncStatus" role="status"></p><button id="dismissConflict" type="button" class="secondary" hidden>متوجه شدم</button>
+          <button id="migrateBtn" type="button" class="secondary" hidden></button>
+          <div id="pairActions"><button id="createRoomBtn" type="button" class="primary">ساخت باشگاه دونفره</button>
+          <div class="field"><label for="joinCode">کد دعوت دوستت</label><input id="joinCode" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr"></div>
+          <button type="button" class="secondary" id="joinConfirmBtn">پیوستن با کد</button></div>
+          <div id="roomPanel" class="room-panel" hidden><strong id="partnerName"></strong><div id="invitePanel" hidden>
+            <p>این کد یک‌بارمصرف رو فقط برای دوستت بفرست.</p><div id="roomCode" class="room-code"></div><button type="button" id="copyInviteBtn" class="secondary">کپی کد دعوت</button></div>
+            <button type="button" id="leaveRoomBtn" class="textbutton">قطع اتصال باشگاه</button></div>
+        </div>
+        <p id="cloudMessage" class="small-note" aria-live="polite"></p>
+      </section>
+      <details class="restore-details" id="personalRecovery"><summary>بازیابی تیک‌های شخصی نسخهٔ قبلی</summary>
+        <p>در نسخهٔ قبلی «کپی کد وضعیت من» رو بزن. کد خودت رو اینجا وارد کن تا فیلم‌ها به فهرست این گوشی اضافه بشن.</p>
+        <label for="restoreCode">کد وضعیت خودم</label><textarea id="restoreCode" class="share-code" rows="2" dir="ltr"></textarea>
+        <button id="restoreCodeBtn" type="button" class="secondary">افزودن به تماشاشده‌های من</button>
+        <div id="legacyRecovery" hidden><p>از حافظهٔ باشگاه قبلی، فقط فهرست خودت رو انتخاب کن.</p><div id="legacyMembers"></div></div>
+      </details>
+
+      <section class="settings-section"><h3>دیدن تیک‌های دوستت، بدون حساب</h3>
         <p>اسم خودت رو وارد کن و «کپی کد وضعیت» رو بزن؛ کد رو با تلگرام برای دوستت بفرست. دوستت هم کد خودش رو می‌فرسته. هر بار که فیلم جدیدی دیدین، کد تازه بفرستین. این روش خودکار نیست، ولی سرور و ثبت‌نام نمی‌خواد.</p>
         <div class="field"><label for="quickNameInput">اسم من</label><input id="quickNameInput" placeholder="مثلاً امیر" maxlength="20" autocomplete="off"></div>
         <button id="exportStatusBtn" type="button" class="primary">کپی کد وضعیت من</button>
@@ -146,19 +186,12 @@
         <p id="friendStatusNote" class="small-note" aria-live="polite">تیک‌ها فقط پس از وارد کردن کد جدید به‌روز می‌شن.</p>
         
       </section>
-      <details class="advanced-cloud"><summary>اتصال زنده و خودکار (نیازمند سرور)</summary>
-      <section class="settings-section"><h3>۲. اتصال ابری اختیاری</h3><p>برای همگام‌سازی خودکار، یک پروژهٔ رایگان Supabase راه‌اندازی کن. تا قبل از آن علامت‌ها روی همین گوشی ذخیره می‌شن.</p><div id="cloudSetupHint" class="setup-hint"></div>
-        <div class="field"><label for="nameInput">اسم شما (برای نمایش به دوستت)</label><input id="nameInput" placeholder="مثلاً امیر" maxlength="36"></div>
-        <div class="two-buttons"><button id="createRoomBtn" type="button" class="primary">ایجاد باشگاه دونفره</button><button id="joinRoomBtn" type="button" class="secondary">پیوستن با کد</button></div>
-        <div id="joinPanel" class="field" hidden><label for="joinCode">کد دعوت دوستت</label><input id="joinCode" placeholder="کد را اینجا وارد کن" spellcheck="false" autocapitalize="off"><button type="button" class="secondary" id="joinConfirmBtn">ورود به باشگاه</button></div>
-        <div id="roomPanel" class="room-panel" hidden><p>باشگاه شما آماده‌ست. این لینک رو برای دوستت بفرست:</p><div id="roomCode" class="room-code"></div><button type="button" id="copyInviteBtn" class="secondary">کپی لینک دعوت</button><button type="button" id="leaveRoomBtn" class="textbutton">خروج از باشگاه در این گوشی</button></div>
-        <p id="cloudMessage" class="small-note" aria-live="polite"></p>
-      </section></details>
-      <section class="settings-section"><h3>۳. نمرهٔ منتقدها و رأی IMDb</h3><p>برای فیلتر دقیق فیلم‌ها، یک <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">کلید رایگان OMDb</a> بساز. متاکریتیک و تعداد رأی IMDb رو از این سرویس می‌گیریم؛ داده‌های ناموجود حدس زده نمی‌شن.</p><div class="field"><label for="omdbInput">OMDb API Key (روی همین گوشی ذخیره می‌شه)</label><input id="omdbInput" type="password" autocomplete="off" placeholder="کلید API"></div><div class="two-buttons"><button id="saveOmdbBtn" type="button" class="secondary">ذخیره کلید</button><button id="syncOmdbBtn" type="button" class="primary">دریافت امتیازها</button></div><p id="omdbMessage" class="small-note" aria-live="polite"></p></section>
+
+      <section class="settings-section"><h3>نمرهٔ منتقدها و رأی IMDb</h3><p>برای فیلتر دقیق فیلم‌ها، یک <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">کلید رایگان OMDb</a> بساز. متاکریتیک و تعداد رأی IMDb رو از این سرویس می‌گیریم؛ داده‌های ناموجود حدس زده نمی‌شن.</p><div class="field"><label for="omdbInput">OMDb API Key (روی همین گوشی ذخیره می‌شه)</label><input id="omdbInput" type="password" autocomplete="off" placeholder="کلید API"></div><div class="two-buttons"><button id="saveOmdbBtn" type="button" class="secondary">ذخیره کلید</button><button id="syncOmdbBtn" type="button" class="primary">دریافت امتیازها</button></div><p id="omdbMessage" class="small-note" aria-live="polite"></p></section>
       <section class="settings-section"><h3>دربارهٔ فیلترها</h3><p>تمام <strong>۳۸ برندهٔ نخل طلا</strong> از ۱۹۹۰ تا ۲۰۲۶ همیشه در فهرست می‌مونن؛ حتی اگر امتیازشون پایین‌تر باشه. برای بقیهٔ فیلم‌ها، در حالت «فیلتر کیفیت»، Metacritic حداقل ۷۰ و IMDb حداقل ۵۰٬۰۰۰ رأی لازمه. فیلمی که دادهٔ کافی نداره در این حالت کنار گذاشته می‌شه.</p><p>سال ۲۰۲۰ جشنوارهٔ رقابتی برگزار نشد. داده‌های فیلم‌های جدید ممکنه هنوز در OMDb کامل نباشه.</p></section>
     </div>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="config.js"></script><script src="movies.js"></script><script defer src="app.js"></script><script defer src="journey.js"></script>
+  <script src="config.js"></script><script src="movies.js"></script><script defer src="vendor/supabase-2.108.2.js"></script><script defer src="sync.js"></script><script defer src="account.js"></script><script defer src="app.js"></script><script defer src="journey.js"></script>
 </body>
 </html>

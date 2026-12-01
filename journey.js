@@ -72,10 +72,18 @@ function Jrender(){
    const mode=seen===films.length?'done':current?.year===year?'current':'future';
    return `<div class="roadmap-year ${mode}" title="${fmt(seen)} از ${fmt(films.length)} فیلم"><b>${Jyear(year)}</b><span>${mode==='done'?'✓ تکمیل':mode==='current'?'● در حال تماشا':fmt(films.length)+' فیلم'}</span></div>`;
  }).join('');
- $('connectionBadge').textContent=state.room?'● باشگاه مشترک':'● مسیر سال‌به‌سال';
+ const partner=partnerInfo();
+ $('partnerProgress').hidden=!partner;
+ if(partner){
+  const theirs=queue.filter(m=>watching(m).friend).length;
+  const together=queue.filter(m=>Jseen(m)&&watching(m).friend).length;
+  $('partnerProgress').textContent=partner.display_name+' · '+fmt(theirs)+' از '+fmt(queue.length)+' فیلم | هر دو دیدیم · '+fmt(together)+' از '+fmt(queue.length)+' فیلم';
+ }
+ $('connectionBadge').textContent=account.doc?.snapshot?.pair?'● باشگاه مشترک':'● مسیر سال‌به‌سال';
  $('pairBtn').textContent='▦ تقویم تماشا';
  const watchedOrdered=queue.filter(Jseen);
- let undoMovie=state.lastWatched?MOVIES.find(m=>m.id===state.lastWatched&&Jseen(m)):null;
+ const last=account.owner?account.doc?.lastWatched:state.lastWatched;
+ let undoMovie=last?MOVIES.find(m=>m.id===last&&Jseen(m)):null;
  if(!undoMovie)undoMovie=watchedOrdered[watchedOrdered.length-1]||MOVIES.filter(Jseen).at(-1)||null;
  $('journeyUndoBox').hidden=!undoMovie;
  $('journeyUndo').disabled=!undoMovie;
@@ -107,7 +115,7 @@ function Jrender(){
   const inYear=queue.filter(m=>m.year===current.year);
   const html=inYear.map(m=>{const n=queue.indexOf(m);return `<div class="journey-small ${m.id===current.id?'selected':''} ${Jseen(m)?'seen':''}"><span>${Jseen(m)?'✓':m.id===current.id?'◉':'○'}</span><span>${esc(m.title)}</span><small>${esc(m.selectionReason||m.prize)}</small><span>${esc(Jpretty(Jdue(m,n)).split('،')[0])}</span><details class="mini-rationale"><summary>دلیل انتخاب</summary>${selectionRationale(m)}</details></div>`}).join('');
   const nextYear=queue.find(m=>m.year>current.year&&!Jseen(m));
-  $('journeyUpNext').innerHTML=`<div class="journey-up-head">مسیر گزیدهٔ ${Jyear(current.year)} · ابتدا نخل طلا</div><p class="friend-next">${state.friendSnapshot?(watching(current).friend?'✓ '+esc(state.friendSnapshot.name)+' این فیلم رو دیده':'○ '+esc(state.friendSnapshot.name)+' هنوز این فیلم رو تیک نزده'):'برای دیدن وضعیت دوستت، کدش رو از بخش «وضعیت دوست» وارد کن'}</p>${html}<p>${nextYear?'بعد از این سال: '+Jyear(nextYear.year)+' · '+esc(nextYear.title):'در انتهای مسیر فعلی، برندگان ۲۰۲۷ بعداً اضافه می‌شن.'}</p>`;
+  $('journeyUpNext').innerHTML=`<div class="journey-up-head">مسیر گزیدهٔ ${Jyear(current.year)} · ابتدا نخل طلا</div><p class="friend-next">${partner?(watching(current).friend?'✓ '+esc(partner.display_name)+' این فیلم رو دیده':'○ '+esc(partner.display_name)+' هنوز این فیلم رو تیک نزده'):'برای دیدن وضعیت دوستت، کدش رو از بخش «وضعیت دوست» وارد کن'}</p>${html}<p>${nextYear?'بعد از این سال: '+Jyear(nextYear.year)+' · '+esc(nextYear.title):'در انتهای مسیر فعلی، برندگان ۲۰۲۷ بعداً اضافه می‌شن.'}</p>`;
  }
  $('scheduleStart').value=journey.start;
  $('scheduleInterval').value=String(journey.interval);
