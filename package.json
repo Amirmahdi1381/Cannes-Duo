@@ -1,0 +1,13 @@
+{
+  "name": "cannes-duo",
+  "version": "2.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/baseline.cjs && node --test tests/sync.cjs",
+    "test:online": "node tests/online.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

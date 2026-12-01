@@ -3,6 +3,26 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  accounts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.75.0
+      - run: npm ci && npm test
+      - name: Test accounts and synchronization with a disposable Supabase stack
+        env:
+          CHROMIUM: /usr/bin/google-chrome
+        run: |
+          supabase start -x realtime,storage-api,imgproxy,postgres-meta,studio,logflare,vector,supavisor > /dev/null
+          export CANNES_TEST_PUBLIC_KEY
+          CANNES_TEST_PUBLIC_KEY=$(supabase status -o json | node -p "JSON.parse(require('fs').readFileSync(0)).PUBLISHABLE_KEY")
+          npm run test:online
+          npm run test:browser
   build:
     runs-on: ubuntu-24.04
     steps:
@@ -26,7 +46,7 @@ jobs:
           android/build.sh test
       - name: Enable emulator acceleration
         run: sudo chmod 666 /dev/kvm
-      - name: Launch recovered interface on Android 16
+      - name: Launch Persian interface on Android 16
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36

@@ -4,3 +4,6 @@
 *.p12
 local.properties
 .env
+/node_modules/
+/supabase/.temp/
+/supabase/.branches/
