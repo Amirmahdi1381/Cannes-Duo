@@ -1,5 +1,11 @@
 name: Android APK
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths-ignore:
+      - 'android/webview/**'
+      - '.github/workflows/webview.yml'
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
