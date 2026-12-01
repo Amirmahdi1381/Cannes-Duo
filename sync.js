@@ -48,6 +48,7 @@ const DuoSync = (() => {
       }
     }
     doc.flight = null;
+    if (doc.lastWatched && !seen(doc, doc.lastWatched)) doc.lastWatched = null;
   }
   let db;
   function database() {

@@ -10,3 +10,15 @@ enable_confirmations = true
 
 [functions.username-login]
 verify_jwt = false
+
+[auth.email.template.confirmation]
+subject = "کد تأیید حساب کن دو نفره"
+content_path = "./supabase/templates/confirm.html"
+
+[auth.email.template.recovery]
+subject = "کد بازیابی حساب کن دو نفره"
+content_path = "./supabase/templates/recovery.html"
+
+# Local integration tests create several disposable accounts in a single run.
+[auth.rate_limit]
+email_sent = 100

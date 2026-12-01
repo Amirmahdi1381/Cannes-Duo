@@ -205,8 +205,8 @@ function decodeFriendStatus(input){
  return {name,seen,updatedAt:time};
 }
 async function copyStatusCode(){
- const name=$('quickNameInput').value.trim()||state.memberName||'من';
- state.memberName=name;store('memberName',name);
+ const name=account.doc?.snapshot?.profile.display_name||$('quickNameInput').value.trim()||state.memberName||'من';
+ if(!account.owner){state.memberName=name;store('memberName',name)}
  const code=encodeFriendStatus(name);
  $('myStatusCode').value=code;
  let copied=false;
@@ -300,6 +300,6 @@ function init(){
  $('syncOmdbBtn').onclick=fetchAllMetadata;
  $('settingsDialog').addEventListener('click',e=>{if(e.target===$('settingsDialog'))$('settingsDialog').close()});
  render();initCloud();
- if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ if('serviceWorker'in navigator&&window.isSecureContext && /^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
 init();

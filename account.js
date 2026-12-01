@@ -16,6 +16,7 @@ function accountView() {
   const doc = account.doc;
   const config = activeConfig();
   $('projectSetup').hidden = !!config;
+  $('changeProject').hidden = !config || !!account.owner || !!publicConfig(window.CANNES_CONFIG);
   $('personalRecovery').hidden = !!account.owner;
   $('authPanel').hidden = !config || !!account.owner;
   $('accountPanel').hidden = !account.owner;
@@ -108,6 +109,7 @@ function authFields() {
     const input = $(field + 'Input');
     input.parentElement.hidden = !modes.includes(mode);
     input.required = modes.includes(mode);
+    input.disabled = !modes.includes(mode);
   }
   $('passwordInput').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
   $('passwordInput').minLength = mode === 'login' ? 1 : 10;
@@ -206,12 +208,16 @@ function initCloud() {
     if (!config) return cloudMessage('نشانی پروژه و کلید عمومی معتبر رو وارد کن.');
     store('publicProject', config); location.reload();
   };
+  $('changeProject').onclick = () => {
+    localStorage.removeItem(APP_KEY + 'publicProject');
+    location.reload();
+  };
   $('authForm').onsubmit = authenticate;
   $('authMode').onchange = () => { $('passwordInput').value = ''; $('otpInput').value = ''; cloudMessage(''); authFields(); };
   $('signOutBtn').onclick = async () => {
     try {
       check(await account.client.auth.signOut({scope:'local'}));
-      await selectOwner(null); cloudMessage('از حساب خارج شدی.');
+      await selectOwner(null); $('authForm').reset(); $('authMode').value = 'login'; authFields(); cloudMessage('از حساب خارج شدی.');
     } catch { cloudMessage('خروج کامل نشد؛ اتصال رو بررسی کن.'); }
   };
   $('createRoomBtn').onclick = () => pairAction('create');
