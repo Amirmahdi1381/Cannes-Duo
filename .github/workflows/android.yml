@@ -50,11 +50,14 @@ jobs:
           android/build.sh unsigned
           sha256sum -c "$RUNNER_TEMP/unsigned.sha256"
           android/build.sh test
+      - name: Free space for the Android 16 userdata partition
+        run: sudo rm -rf /usr/share/dotnet
       - name: Enable emulator acceleration
         run: sudo chmod 666 /dev/kvm
       - name: Launch Persian interface on Android 16
         uses: reactivecircus/android-emulator-runner@v2
         with:
+          disk-size: 2048M
           api-level: 36
           target: google_apis
           arch: x86_64
