@@ -20,9 +20,12 @@ jobs:
           cat android/webview/probe.js >> journey.js
           android/setup-sdk.sh
           android/build.sh test
+      - name: Free space for the Android 16 userdata partition
+        run: sudo rm -rf /usr/share/dotnet
       - run: sudo chmod 666 /dev/kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
+          disk-size: 2048M
           api-level: 36
           target: google_apis
           arch: x86_64
