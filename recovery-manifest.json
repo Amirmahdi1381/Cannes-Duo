@@ -1,0 +1,21 @@
+{
+  "source_apk": "Cannes-Duo-2.0-Android16(1).apk",
+  "source_apk_sha256": "5df3c45caf19e8fa426658250b2b2024e31b559cac532fe73b80e20b4f394624",
+  "application_id": "app.cannesduo",
+  "version_name": "2.0",
+  "version_code": 20,
+  "min_sdk": 26,
+  "target_sdk": 36,
+  "assets": {
+    "index.html": "5524405299eb216df465be2f2beae94d6f72dfb510df3220dc7aa0ea00b38350",
+    "movies.js": "9c108496b7f5aee0cf44999fa1ede3408a3e5b8e54a2bc2409021594eb329d3f",
+    "styles.css": "21cfd97457a1fe04234838622a65c1fa1f3b697b8cbb3f55007c6f531fd9e994",
+    "config.js": "0cd703e914d4056d3be00bb7bfc10e7bce77ea2693dff40cefedb112335bf0eb",
+    "app.js": "5cf1021c54a7b7f2c047d72f956b461e00424645aa9723249bfb50e65c3c9030",
+    "journey.js": "d23a855d6c00c1bb15361c806f2a76ad84961f8914f32a7a6aec5268da4e9522",
+    "manifest.webmanifest": "d107f59c7d8c4dc5a1423f2600b947b9667a7f3354802c9b27b85c7b29709a95",
+    "icons/icon-512.png": "0b312507207c7a4444701cebbe2942053a4aa3b101ea6ded5744290948128198",
+    "icons/icon-192.png": "e7c3c991aec0c3c572bebd83372936f54c3ae88218520a9fd99d962323d418f9",
+    "icons/icon.svg": "a5478aead41a260f3899a54bf60d98bbb38f8e0c04263e71b21c355a53ba3a1d"
+  }
+}

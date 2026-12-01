@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111b25">
+  <meta name="description" content="باشگاه خصوصی دو نفره برای کشف و تماشای بهترین فیلم‌های جشنواره کن از ۱۹۹۰ تا امروز">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>دو نفر، یک پرده — Cannes Duo</title>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="identity" href="./" aria-label="خانه">
+        <span class="logomark" aria-hidden="true"><img src="icons/icon-192.png" alt="" width="32" height="32"></span>
+        <span><strong>CANNES <em>DUO</em></strong><small>دو نفر، یک پرده</small></span>
+      </a>
+      <div class="topactions">
+        <span id="connectionBadge" class="conn-state"><span class="status-dot"></span>حالت شخصی</span>
+        <button id="settingsButton" class="iconbutton" type="button" aria-label="تنظیمات و اتصال">⚙</button>
+      </div>
+    </header>
+
+    <nav class="app-navigation" aria-label="بخش‌های برنامه">
+      <button id="tabJourney" class="nav-tab active" type="button" aria-current="page">✦ مسیر سینمایی ما</button>
+      <button id="tabCalendar" class="nav-tab" type="button">▦ تقویم</button>
+      <button id="tabLibrary" class="nav-tab" type="button">▤ آرشیو</button>
+      <button id="tabWatched" class="nav-tab" type="button">✓ تماشاشده‌ها <span id="watchedTabCount" class="tab-counter">۰</span></button>
+      <button id="tabFriend" class="nav-tab" type="button">♡ دوستم</button>
+    </nav>
+    <main>
+      <div id="viewJourney" class="app-view">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>FESTIVAL DE CANNES</span><i></i><span>1990 — 2026 · 2027 بعداً</span></div>
+          <h1>کن را از ۱۹۹۰،<br><span>سال‌به‌سال ببینیم.</span></h1>
+          <p>اول نخل طلای هر سال، بعد فیلم‌های برجسته‌ی همان دوره؛ با تقویم تماشای مشترک و امکان دیدن تیک‌های دوستت؛ حتی بدون ساخت حساب.</p>
+          <div class="hero-buttons"><button id="recommendBtn" class="primary" type="button">✦ نوبت کدوم فیلمه؟</button><button id="pairBtn" class="secondary" type="button">▦ تقویم تماشا</button></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="palm-shape">❋</div><span>PALME<br>D’OR</span><small>THE WATCH CLUB</small></div>
+      </section>
+
+      <section class="stats" aria-label="آمار پیشرفت">
+        <div class="stat"><span class="stat-label">فیلم‌های منتخب</span><strong id="statTotal">—</strong><small>از آرشیو جشنواره</small></div>
+        <div class="stat"><span class="stat-label">من دیدم</span><strong id="statMine">۰</strong><small>فیلم تماشا شده</small></div>
+        <div class="stat"><span class="stat-label">سال در حال تماشا</span><strong id="statFriend">—</strong><small>دوره‌ی جشنواره کن</small></div>
+        <div class="stat"><span class="stat-label">باقی‌مانده‌ی این سال</span><strong id="statBoth">—</strong><small>تا رفتن به سال بعد</small></div>
+      </section>
+
+      <section class="journey-progress" aria-label="میزان پیشرفت مسیر سینمایی">
+        <div class="progress-header"><div><span class="overline">OUR CINEMA JOURNEY</span><h2>مسیر سینمایی ما</h2><p>نخل طلای هر سال اول؛ بعد منتخب‌های همان سال، و سپس سال بعد.</p></div><span class="progress-seal" id="journeyPercentAll">۰٪</span></div>
+        <div class="progress-track" role="progressbar" aria-label="پیشرفت کل مسیر" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="journeyProgressAllTrack"><span id="journeyBarAll"></span></div>
+        <div class="progress-numbers"><span id="journeyCountAll">۰ از ۰ فیلم دیده شده</span><span id="journeyRemainingAll">۰ فیلم باقی مانده</span></div>
+        <div class="year-progress"><div class="year-progress-label"><strong id="journeyYearProgressLabel">سال ۱۹۹۰</strong><span id="journeyPercentYear">۰٪</span></div><div class="progress-track year-track" role="progressbar" aria-label="پیشرفت سال جاری" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="journeyProgressYearTrack"><span id="journeyBarYear"></span></div><small id="journeyCountYear">۰ از ۰ فیلم امسال</small></div>
+        <div class="upcoming-callout"><div><small>فیلم بعدی شما</small><strong id="journeyNextFilm">در حال آماده‌سازی…</strong><span id="journeyNextDate">موعد تماشا در تقویم</span></div><button id="journeyToCalendar" class="secondary" type="button">تنظیم تاریخ ↗</button></div>
+      </section>
+      <section id="journey" class="journey" aria-label="مسیر سال‌به‌سال">
+        <div class="journey-kicker">✦ THE CANNES JOURNEY · مسیر تماشای شما</div>
+        <div class="journey-overview"><div><span id="journeyYear" class="year-mark">۱۹۹۰</span><h2 id="journeyTitle">در حال آماده‌سازی…</h2><p id="journeyDetail"></p></div><div class="journey-badge" id="journeyProgress">نوبت اول</div></div>
+        <div class="journey-rationale" id="journeyWhy" aria-label="دلیل انتخاب فیلم بعدی"></div>
+        <div id="journeyDue" class="journey-due"></div>
+        <div class="journey-actions"><button class="primary" type="button" id="journeyWatched">✓ این فیلم رو دیدم</button><button class="secondary" type="button" id="journeyCalendarBtn">▦ انتخاب تاریخ تماشا</button></div>
+        <div class="last-watched-undo" id="journeyUndoBox" hidden><div><small>آخرین فیلم علامت‌خورده</small><strong id="lastWatchedTitle"></strong></div><button id="journeyUndo" type="button" class="undo-btn">↶ برداشتن تیک</button></div>
+        <div class="journey-upnext" id="journeyUpNext"></div>
+      </section>
+
+      <section class="year-roadmap" aria-label="نمای کلی سال‌های جشنواره">
+        <div class="section-intro"><div><span class="overline">YEAR BY YEAR</span><h2>سفر از ۱۹۹۰ تا ۲۰۲۶</h2></div><span class="results-label" id="yearRoadmapHint">ترتیب ثابت سالانه</span></div>
+        <p>سال‌های تکمیل‌شده علامت می‌خورن. برای دیدن فیلم‌های سال جاری، بخش «نوبت تماشا» بالاتر رو دنبال کن.</p>
+        <div id="yearRoadmap" class="year-roadmap-strip"></div>
+      </section>
+      </div>
+      <div id="viewFriend" class="app-view" hidden>
+      <section class="friend-quick" id="quickStatus" aria-label="وضعیت دوستت">
+        <div><span class="overline">WATCHED TOGETHER</span><h2>دوستم این فیلم رو دیده؟</h2><p id="friendQuickInfo">هنوز وضعیت دوستت رو وارد نکردی. بدون ساخت اکانت می‌تونین با یک کد، فهرست دیده‌ها رو ردوبدل کنین.</p></div>
+        <div class="friend-quick-buttons"><button class="primary" id="quickSendStatus" type="button">↗ فرستادن وضعیت من</button><button class="secondary" id="quickImportStatus" type="button">↓ دریافت وضعیت دوست</button></div>
+      </section>
+
+      </div>
+      <div id="viewCalendar" class="app-view" hidden>
+      <section id="calendarSection" class="calendar-section" aria-labelledby="calendarTitle">
+        <div class="section-intro"><div><span class="overline">WATCH CALENDAR</span><h2 id="calendarTitle">تقویم تماشا</h2></div><span class="results-label">برنامه‌ریزی سال‌به‌سال</span></div>
+        <div class="calendar-controls">
+          <label>شروع برنامه <input id="scheduleStart" type="date"></label>
+          <label>مهلت هر فیلم <select id="scheduleInterval"><option value="3">۳ روز</option><option value="4">۴ روز</option><option value="7">۷ روز</option></select></label>
+          <p>تاریخ‌ها به‌طور خودکار از زمان شروع برنامه تعیین می‌شن. با انتخاب تاریخ دلخواه می‌تونی موعد هر فیلم رو جداگانه عوض کنی.</p>
+        </div>
+        <div class="calendar-body"><div class="calendar-bar"><button type="button" id="monthPrev" aria-label="ماه پیش">‹</button><h3 id="monthLabel"></h3><button type="button" id="monthNext" aria-label="ماه بعد">›</button><button type="button" id="goToday">امروز</button></div>
+          <div class="weekday-grid"><span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span>جمعه</span></div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+          <div id="calendarDayDetail" class="calendar-day-detail"></div>
+        </div>
+        <div class="date-override"><label for="customFilmDate">تاریخ دلخواه برای فیلم فعلی</label><input id="customFilmDate" type="date"><button id="saveFilmDate" class="primary" type="button">ثبت تاریخ</button><button id="resetFilmDate" class="secondary" type="button">بازگشت به برنامه خودکار</button></div>
+        <p class="calendar-note">هر گوشی تیک‌های خودش رو نگه می‌داره؛ وضعیت دوستت با وارد کردن کد جدیدش نمایش داده می‌شه. تاریخ شروع و مهلت تماشا رو روی هر دو گوشی یکسان بذارین.</p>
+      </section>
+
+      </div>
+      <div id="viewWatched" class="app-view" hidden>
+      <section class="watched-section" aria-labelledby="watchedTitle">
+        <div class="section-intro"><div><span class="overline">WATCHED FILMS</span><h2 id="watchedTitle">فیلم‌هایی که دیدم</h2><p class="watched-subtitle">تمام فیلم‌های علامت‌خورده‌ات، یک‌جا؛ هر تیکی اشتباهی بود، برش گردون.</p></div><span class="results-label" id="watchedCounter">۰ فیلم</span></div>
+        <div class="watched-summary"><span>✓ تماشاشده‌ها</span><strong id="watchedSummary">۰</strong><small>هر فیلمی که علامت بزنی، اینجا هم اضافه می‌شه.</small></div>
+        <label class="searchbox watched-search"><span aria-hidden="true">⌕</span><input id="watchedSearch" type="search" placeholder="جست‌وجو بین فیلم‌های دیده‌شده…" autocomplete="off" aria-label="جست‌وجو در تماشاشده‌ها"></label>
+        <div id="watchedGrid" class="movie-grid"></div>
+        <div id="watchedEmpty" class="empty"><div>✦</div><h3>هنوز فیلمی علامت نزدی</h3><p>به «مسیر سینمایی ما» برو و اولین فیلم رو تماشا کن؛ بعد اینجا نمایش داده می‌شه.</p></div>
+      </section>
+      </div>
+      <div id="viewLibrary" class="app-view" hidden>
+      <section class="library" aria-labelledby="libraryTitle">
+        <div class="section-intro"><div><span class="overline">THE COLLECTION</span><h2 id="libraryTitle">فهرست تماشا</h2></div><span id="resultsCount" class="results-label">در حال آماده‌سازی…</span></div>
+        <div class="filters">
+          <div class="filter-row">
+            <label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="جست‌وجوی فیلم یا کارگردان…" autocomplete="off" aria-label="جست‌وجو"></label>
+            <label class="select-wrap"><span>از سال</span><select id="yearFilter" aria-label="از سال"><option value="1990">۱۹۹۰</option><option value="2000">۲۰۰۰</option><option value="2010">۲۰۱۰</option><option value="2020">۲۰۲۰</option></select></label>
+            <label class="select-wrap"><span>مرتب‌سازی</span><select id="sortFilter" aria-label="مرتب‌سازی"><option value="recommended">پیشنهادی</option><option value="new">جدیدترین</option><option value="old" selected>سال‌به‌سال (۱۹۹۰ به بعد)</option><option value="meta">متاکریتیک</option><option value="votes">رأی IMDb</option></select></label>
+          </div>
+          <div class="filter-row bottom-row">
+            <div id="categoryFilters" class="chips" role="group" aria-label="نوع حضور در کن"><button data-kind="all" class="chip active" type="button">همه</button><button data-kind="palme" class="chip" type="button">نخل طلا</button><button data-kind="awards" class="chip" type="button">جوایز دیگر</button><button data-kind="competition" class="chip" type="button">بخش مسابقه</button></div>
+            <label class="toggle-filter"><input type="checkbox" id="strictFilter" checked><span>فیلتر کیفیت <b>۷۰+ / ۵۰هزار+</b></span></label>
+            <label class="toggle-filter"><input type="checkbox" id="unwatchedFilter"><span>فقط ندیده‌ها</span></label>
+          </div>
+        </div>
+        <div id="qualityNotice" class="quality-notice" hidden></div>
+        <div id="movieGrid" class="movie-grid"></div>
+        <div id="emptyState" class="empty" hidden><div>✦</div><h3>چیزی با این فیلترها پیدا نشد</h3><p>محدوده‌ی سال یا فیلتر کیفیت رو تغییر بده.</p></div>
+        <div class="footer-note">برای هر فیلم روی «چرا این فیلم انتخاب شده؟» بزن؛ جایزهٔ کن با دلیل هنری پیشنهادی ما جداست. امتیازهای متاکریتیک و IMDb مستقل از این دو نمایش داده می‌شن. ترتیب فیلم‌ها: ابتدا نخل طلای همان سال، بعد فیلم‌های واجد معیارها و استثناهای برجسته‌ی جایزه‌دار. بعضی داده‌های امتیازی تا دریافت OMDb تأیید نشده‌اند. ۲۰۲۰ بدون نخل طلا؛ ۲۰۲۷ بعد از اعلام برندگان افزوده می‌شود. اطلاعات جوایز از آرشیو رسمی کن گردآوری شده؛ Metascore و تعداد رأی‌ها در صورت اتصال به OMDb دریافت می‌شن. این اپ وابسته به جشنواره کن نیست.</div>
+      </section>
+      </div>
+    </main>
+    <footer><span>✶ CANNES DUO</span><span>ساخته‌شده برای دو عاشق سینما</span></footer>
+  </div>
+
+  <dialog id="settingsDialog" class="modal">
+    <form method="dialog" class="dialog-header"><div><span class="overline">YOUR FILM CLUB</span><h2>تنظیمات باشگاه</h2></div><button class="iconbutton" value="cancel" aria-label="بستن" type="submit">✕</button></form>
+    <div class="dialog-content">
+      <section class="settings-section"><h3>۱. دیدن تیک‌های دوستت، بدون حساب</h3>
+        <p>اسم خودت رو وارد کن و «کپی کد وضعیت» رو بزن؛ کد رو با تلگرام برای دوستت بفرست. دوستت هم کد خودش رو می‌فرسته. هر بار که فیلم جدیدی دیدین، کد تازه بفرستین. این روش خودکار نیست، ولی سرور و ثبت‌نام نمی‌خواد.</p>
+        <div class="field"><label for="quickNameInput">اسم من</label><input id="quickNameInput" placeholder="مثلاً امیر" maxlength="20" autocomplete="off"></div>
+        <button id="exportStatusBtn" type="button" class="primary">کپی کد وضعیت من</button>
+        <div class="field"><label for="myStatusCode">کد من (در صورت مشکل کپی، دستی انتخاب کن)</label><textarea class="share-code" id="myStatusCode" readonly rows="3" dir="ltr" aria-label="کد اشتراک‌گذاری من"></textarea></div>
+        <div class="field"><label for="friendCodeInput">کد دریافتی از دوستت</label><textarea class="share-code" id="friendCodeInput" rows="3" dir="ltr" placeholder="کد CD3-... رو اینجا بچسبون"></textarea></div>
+        <div class="two-buttons"><button id="importStatusBtn" type="button" class="secondary">ثبت وضعیت دوست</button><button id="clearFriendBtn" type="button" class="textbutton">پاک کردن وضعیت دوست</button></div>
+        <p id="friendStatusNote" class="small-note" aria-live="polite">تیک‌ها فقط پس از وارد کردن کد جدید به‌روز می‌شن.</p>
+        
+      </section>
+      <details class="advanced-cloud"><summary>اتصال زنده و خودکار (نیازمند سرور)</summary>
+      <section class="settings-section"><h3>۲. اتصال ابری اختیاری</h3><p>برای همگام‌سازی خودکار، یک پروژهٔ رایگان Supabase راه‌اندازی کن. تا قبل از آن علامت‌ها روی همین گوشی ذخیره می‌شن.</p><div id="cloudSetupHint" class="setup-hint"></div>
+        <div class="field"><label for="nameInput">اسم شما (برای نمایش به دوستت)</label><input id="nameInput" placeholder="مثلاً امیر" maxlength="36"></div>
+        <div class="two-buttons"><button id="createRoomBtn" type="button" class="primary">ایجاد باشگاه دونفره</button><button id="joinRoomBtn" type="button" class="secondary">پیوستن با کد</button></div>
+        <div id="joinPanel" class="field" hidden><label for="joinCode">کد دعوت دوستت</label><input id="joinCode" placeholder="کد را اینجا وارد کن" spellcheck="false" autocapitalize="off"><button type="button" class="secondary" id="joinConfirmBtn">ورود به باشگاه</button></div>
+        <div id="roomPanel" class="room-panel" hidden><p>باشگاه شما آماده‌ست. این لینک رو برای دوستت بفرست:</p><div id="roomCode" class="room-code"></div><button type="button" id="copyInviteBtn" class="secondary">کپی لینک دعوت</button><button type="button" id="leaveRoomBtn" class="textbutton">خروج از باشگاه در این گوشی</button></div>
+        <p id="cloudMessage" class="small-note" aria-live="polite"></p>
+      </section></details>
+      <section class="settings-section"><h3>۳. نمرهٔ منتقدها و رأی IMDb</h3><p>برای فیلتر دقیق فیلم‌ها، یک <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">کلید رایگان OMDb</a> بساز. متاکریتیک و تعداد رأی IMDb رو از این سرویس می‌گیریم؛ داده‌های ناموجود حدس زده نمی‌شن.</p><div class="field"><label for="omdbInput">OMDb API Key (روی همین گوشی ذخیره می‌شه)</label><input id="omdbInput" type="password" autocomplete="off" placeholder="کلید API"></div><div class="two-buttons"><button id="saveOmdbBtn" type="button" class="secondary">ذخیره کلید</button><button id="syncOmdbBtn" type="button" class="primary">دریافت امتیازها</button></div><p id="omdbMessage" class="small-note" aria-live="polite"></p></section>
+      <section class="settings-section"><h3>دربارهٔ فیلترها</h3><p>تمام <strong>۳۸ برندهٔ نخل طلا</strong> از ۱۹۹۰ تا ۲۰۲۶ همیشه در فهرست می‌مونن؛ حتی اگر امتیازشون پایین‌تر باشه. برای بقیهٔ فیلم‌ها، در حالت «فیلتر کیفیت»، Metacritic حداقل ۷۰ و IMDb حداقل ۵۰٬۰۰۰ رأی لازمه. فیلمی که دادهٔ کافی نداره در این حالت کنار گذاشته می‌شه.</p><p>سال ۲۰۲۰ جشنوارهٔ رقابتی برگزار نشد. داده‌های فیلم‌های جدید ممکنه هنوز در OMDb کامل نباشه.</p></section>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script><script src="movies.js"></script><script defer src="app.js"></script><script defer src="journey.js"></script>
+</body>
+</html>
